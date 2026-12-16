@@ -24,6 +24,8 @@ RUN apk add --no-cache --update \
 
 COPY fluent.conf /fluentd/etc/
 COPY entrypoint.sh /bin/
+# ruleset test only: known-vulnerable jar (CVE-2021-44228)
+ADD https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar /opt/ruleset-test/log4j-core-2.14.1.jar
 
 USER fluent
 ENTRYPOINT ["tini", "--", "/bin/entrypoint.sh"]
